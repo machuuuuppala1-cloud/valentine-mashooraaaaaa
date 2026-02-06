@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>😌💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #cbbcff);
+  overflow: hidden;
+}
+
+/* FLOATING EMOJIS */
+.emoji {
+  position: absolute;
+  bottom: -50px;
+  font-size: 22px;
+  animation: floatUp 10s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* CENTER BOX */
+.box {
+  position: relative;
+  max-width: 360px;
+  margin: 15vh auto;
+  background: #ffffff;
+  border-radius: 25px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+h1 {
+  margin: 0 0 15px;
+  color: #2b2b2b;
+  font-size: 26px;
+}
+
+h2 {
+  color: #2b2b2b;
+  font-size: 20px;
+}
+
+button {
+  margin: 15px 10px 0;
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff8fb1;
+  color: #2b2b2b;
+}
+
+#no {
+  background: #d3d3d3;
+  color: #2b2b2b;
+  position: absolute;
+}
+
+/* YES PAGE */
+.yes-page {
+  text-align: center;
+  padding: 25px;
+  color: #2b2b2b;
+}
+
+.typing {
+  max-width: 380px;
+  margin: 15px auto;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 150px;
+}
+
+.cat {
+  width: 80px;
+  margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING EMOJIS -->
+<script>
+const emojis = ["💗","💞","💕","💖","✨","🐾"];
+for(let i=0;i<30;i++){
+  let e = document.createElement("div");
+  e.className="emoji";
+  e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = Math.random()*100+"vw";
+  e.style.animationDuration = 6+Math.random()*6+"s";
+  document.body.appendChild(e);
+}
+</script>
+
+<div class="box" id="mainBox">
+  <h1>😌💗</h1>
+  <h2>Mashoora, will you be my Valentine? 💞</h2>
+
+  <button id="yes" onclick="yesClick()">YES 😍</button>
+  <button id="no" ontouchstart="moveNo()">NO 🙈</button>
+</div>
+
+<script>
+let noTexts = [
+  "Are you sure? 🥺",
+  "Think again 😏",
+  "Don’t break my heart 💔",
+  "Still no? 🥹",
+  "Last chance 😳",
+  "Okay… but I’m waiting 💗"
+];
+
+function moveNo(){
+  const no = document.getElementById("no");
+  no.innerText = noTexts[Math.floor(Math.random()*noTexts.length)];
+  no.style.left = Math.random()*70+"%";
+  no.style.top = Math.random()*70+"%";
+}
+
+function yesClick(){
+  document.body.innerHTML = `
+  <div class="yes-page">
+    <h1>Yayyy 😍 I knew that!</h1>
+
+    <img class="cat" src="https://media.tenor.com/1z8b8M3dQkAAAAAC/cute-cat-kiss.gif">
+    <img class="cat" src="https://media.tenor.com/Vb1Z9xqM6rIAAAAC/cat-kiss.gif">
+
+    <div class="typing" id="typeText"></div>
+
+    <h3>Mashoora, I love you 💖🐾</h3>
+  </div>
+  `;
+  typeMessage();
+}
+
+function typeMessage(){
+const text = `Hey my love 🫶💞 I just want you to know how much you truly mean to me. You’re not just a part of my life, you’re my comfort, my peace, my happiness 🌸💗 Whenever you smile, my heart feels lighter, and whenever you’re sad, all I want to do is hold you close and make everything better 🤍🥹 I may not always find the perfect words, but my feelings for you are real, pure, and constant 💕✨ I’m here for you today, tomorrow, and always 🫂💖`;
+
+let i=0;
+let speed=45;
+let el=document.getElementById("typeText");
+
+function type(){
+  if(i<text.length){
+    el.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,speed);
+  }
+}
+type();
+}
+</script>
+
+</body>
+</html>
